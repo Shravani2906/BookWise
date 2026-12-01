@@ -1,0 +1,173 @@
+
+* {
+  box-sizing: border-box;
+}
+
+.app-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px;
+  font-family: Arial, sans-serif;
+  color: #263238;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.header h1 {
+  color: #315c4c;
+  margin: 0;
+}
+
+.header p,
+.welcome p,
+.section-heading p {
+  color: #777;
+  margin-bottom: 0;
+}
+
+.user-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+select,
+input {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: white;
+}
+
+.welcome {
+  margin: 30px 0;
+  padding: 25px;
+  background: #edf5f0;
+  border-radius: 12px;
+}
+
+.welcome h2 {
+  margin: 0;
+  color: #315c4c;
+}
+
+.section {
+  margin: 35px 0;
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.section-heading h2 {
+  margin-bottom: 5px;
+}
+
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.book-card {
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: white;
+}
+
+.book-icon {
+  font-size: 35px;
+}
+
+.book-card h3 {
+  margin-bottom: 8px;
+}
+
+.author {
+  color: #777;
+}
+
+.availability {
+  margin-top: 18px;
+}
+
+button {
+  padding: 10px 15px;
+  background: #315c4c;
+  color: white;
+  border: none;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #aaa;
+  cursor: not-allowed;
+}
+
+.table-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 700px;
+}
+
+th,
+td {
+  padding: 14px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+th {
+  background: #edf5f0;
+}
+
+.overdue {
+  color: #c0392b;
+  font-weight: bold;
+}
+
+.active {
+  color: #27834d;
+  font-weight: bold;
+}
+
+.return-button {
+  background: #b84b42;
+}
+
+.empty-message {
+  color: #777;
+  padding: 20px 0;
+}
+
+@media (max-width: 650px) {
+  .app-container {
+    padding: 15px;
+  }
+
+  .header,
+  .section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .user-select {
+    flex-wrap: wrap;
+  }
+}

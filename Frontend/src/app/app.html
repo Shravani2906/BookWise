@@ -1,0 +1,145 @@
+
+<div class="app-container">
+
+  <!-- Header -->
+  <header class="header">
+    <div>
+      <h1>BookWise</h1>
+      <p>Library Management System</p>
+    </div>
+
+    <div class="user-select">
+      <label for="user">Logged in as:</label>
+      <select
+        id="user"
+        [(ngModel)]="selectedUserId"
+        (change)="changeUser()">
+
+        <option *ngFor="let user of users" [ngValue]="user.user_id">
+          {{ user.user_name }} ({{ user.role }})
+        </option>
+
+      </select>
+    </div>
+  </header>
+
+  <!-- Welcome -->
+  <section class="welcome">
+    <h2>Welcome, {{ selectedUser?.user_name || 'User' }}!</h2>
+    <p>Explore books and manage your library activity.</p>
+  </section>
+
+  <!-- Book Catalogue -->
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>Book Catalogue</h2>
+        <p>Find your next favourite book.</p>
+      </div>
+
+      <input
+        type="text"
+        placeholder="Search by title or author..."
+        [(ngModel)]="searchText"
+        (input)="loadBooks()">
+    </div>
+
+    <div class="book-grid">
+
+      <div class="book-card" *ngFor="let book of books">
+
+        <div class="book-icon">📚</div>
+
+        <h3>{{ book.book_name }}</h3>
+        <p class="author">By {{ book.author_name }}</p>
+        <p>Published: {{ book.year_of_publication }}</p>
+
+        <p class="availability">
+          Available copies: <strong>{{ book.available_copies }}</strong>
+        </p>
+
+        <button
+          [disabled]="selectedUser?.role !== 'member' || book.available_copies <= 0"
+          (click)="borrowBook(book.book_id)">
+          {{ book.available_copies > 0 ? 'Borrow Book' : 'Unavailable' }}
+        </button>
+
+      </div>
+
+    </div>
+
+    <p *ngIf="books.length === 0" class="empty-message">
+      No books found.
+    </p>
+  </section>
+
+  <!-- Loans -->
+  <section class="section">
+    <div class="section-heading">
+      <div>
+        <h2>
+          {{ selectedUser?.role === 'librarian' ? 'All Active Loans' : 'My Active Loans' }}
+        </h2>
+        <p>
+          {{ selectedUser?.role === 'librarian'
+            ? 'Manage all members’ borrowed books.'
+            : 'Track your borrowed books and due dates.' }}
+        </p>
+      </div>
+    </div>
+
+    <div class="table-container" *ngIf="loans.length > 0">
+      <table>
+        <thead>
+          <tr>
+            <th>Book</th>
+            <th>Author</th>
+
+            <th *ngIf="selectedUser?.role === 'librarian'">
+              Member
+            </th>
+
+            <th>Issue Date</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr *ngFor="let loan of loans">
+            <td>{{ loan.book_name }}</td>
+            <td>{{ loan.author_name }}</td>
+
+            <td *ngIf="selectedUser?.role === 'librarian'">
+              {{ loan.member_name }}
+            </td>
+
+            <td>{{ loan.issued_date }}</td>
+            <td>{{ loan.due_date }}</td>
+
+            <td>
+              <span [class.overdue]="loan.is_overdue"
+                    [class.active]="!loan.is_overdue">
+                {{ loan.is_overdue ? 'Overdue' : 'Active' }}
+              </span>
+            </td>
+
+            <td>
+              <button
+                class="return-button"
+                (click)="returnBook(loan.record_id)">
+                Return
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p *ngIf="loans.length === 0" class="empty-message">
+      No active loans found.
+    </p>
+  </section>
+
+</div>
